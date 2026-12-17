@@ -3,8 +3,11 @@ name: Build NEON OS ISO
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - "auto/**"
+      - "config/**"
+      - ".github/workflows/build-iso.yml"
 
 permissions:
   contents: read
@@ -15,43 +18,36 @@ jobs:
     timeout-minutes: 180
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install live-build
+      - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso \
-            isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin \
-            dosfstools mtools
+          sudo apt-get install -y live-build debootstrap \
+            squashfs-tools xorriso isolinux syslinux-common \
+            grub-pc-bin grub-efi-amd64-bin dosfstools mtools
 
-      - name: Configure NEON OS
+      - name: Configure
         run: |
-          sudo lb config \
-            --distribution trixie \
-            --architectures amd64 \
-            --binary-images iso-hybrid \
-            --archive-areas "main contrib non-free non-free-firmware" \
-            --iso-application "NEON OS" \
-            --iso-publisher "NEON OS Project" \
-            --iso-volume "NEON_OS" \
-            --firmware-binary true \
-            --firmware-chroot true
+          sudo lb clean --purge || true
+          sudo lb config
 
       - name: Build ISO
-        run: |
-          sudo lb build
+        run: sudo lb build
 
       - name: Collect ISO
         run: |
           mkdir -p output
-          find . -maxdepth 1 -type f -name '*.iso' -exec cp {} output/ \;
-          test -n "$(find output -name '*.iso' -print -quit)"
+          ISO="$(find . -maxdepth 1 -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          cp "$ISO" output/NEON-OS-amd64.iso
+          sha256sum output/NEON-OS-amd64.iso > output/SHA256SUMS.txt
 
-      - name: Upload NEON OS ISO
+      - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
-          name: NEON-OS-ISO
-          path: output/*.iso
+          name: NEON-OS-amd64-ISO
+          path: output/*
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14

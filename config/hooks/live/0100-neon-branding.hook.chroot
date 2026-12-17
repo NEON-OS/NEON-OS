@@ -1,0 +1,86 @@
+#!/bin/sh
+set -eu
+
+mkdir -p /etc/skel/.config/gtk-3.0
+mkdir -p /etc/skel/.config/xfce4/terminal
+mkdir -p /usr/share/backgrounds/neon
+
+cat > /etc/skel/.config/gtk-3.0/gtk.css <<'CSS'
+@define-color neon_bg #09090d;
+@define-color neon_panel #121219;
+@define-color neon_red #ff263f;
+@define-color neon_text #f2f2f5;
+
+window, dialog, .background {
+ background-color: @neon_bg;
+ color: @neon_text;
+}
+
+headerbar, menubar, toolbar {
+ background-color: @neon_panel;
+ color: @neon_text;
+}
+
+button {
+ background-image: none;
+ background-color: #20202a;
+ color: @neon_text;
+ border: 1px solid #7b2032;
+ border-radius: 6px;
+}
+
+button:hover {
+ background-color: #40111c;
+ border-color: @neon_red;
+}
+
+entry, textview {
+ background-color: #101016;
+ color: @neon_text;
+ caret-color: @neon_red;
+}
+
+selection {
+ background-color: @neon_red;
+ color: white;
+}
+CSS
+
+cat > /etc/skel/.config/xfce4/terminal/terminalrc <<'TERM'
+[Configuration]
+FontName=Monospace 10
+MiscAlwaysShowTabs=TRUE
+MiscBell=FALSE
+MiscMenubarDefault=FALSE
+MiscToolbarDefault=FALSE
+ColorBackground=#09090d
+ColorForeground=#f2f2f5
+ColorCursor=#ff263f
+ColorPalette=#17171f;#ff263f;#55d68b;#e6c35c;#579bff;#c17cff;#55d6d0;#eeeeee;#686875;#ff5265;#75e6a5;#f4d47a;#80b5ff;#d5a0ff;#7be5df;#ffffff
+TERM
+
+cat > /etc/lightdm/lightdm-gtk-greeter.conf <<'GREETER'
+[greeter]
+background=#09090d
+theme-name=Adwaita-dark
+icon-theme-name=Adwaita
+font-name=Sans 11
+show-clock=true
+clock-format=%H:%M
+GREETER
+
+cat > /usr/share/applications/neon-welcome.desktop <<'DESKTOP'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NEON Terminal
+Comment=Open the NEON command center
+Exec=xfce4-terminal
+Icon=utilities-terminal
+Terminal=false
+Categories=System;
+DESKTOP
+
+chmod 644 /etc/skel/.config/gtk-3.0/gtk.css
+chmod 644 /etc/skel/.config/xfce4/terminal/terminalrc
+chmod 644 /usr/share/applications/neon-welcome.desktop

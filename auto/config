@@ -1,21 +1,13 @@
 #!/bin/sh
-set -e
+set -eu
 
 lb config noauto \
   --ignore-system-defaults \
   --distribution bookworm \
   --architectures amd64 \
-  --binary-image iso-hybrid \
-  --debian-installer live \
+  --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
-  --bootstrap-keyring debian-archive-keyring \
-  --keyring-packages debian-archive-keyring \
-  --mirror-bootstrap http://deb.debian.org/debian/ \
-  --mirror-chroot http://deb.debian.org/debian/ \
-  --mirror-binary http://deb.debian.org/debian/ \
-  --mirror-chroot-security http://security.debian.org/debian-security/ \
-  --mirror-binary-security http://security.debian.org/debian-security/ \
-  --bootloader grub \
-  --apt-indices false \
+  --debian-installer false \
+  --bootappend-live "boot=live components quiet splash username=neon" \
   --firmware-binary true \
-  --firmware-chroot false
+  --firmware-chroot true

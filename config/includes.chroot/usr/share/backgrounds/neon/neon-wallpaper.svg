@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
+<defs>
+<linearGradient id="bg" x2="1" y2="1">
+<stop stop-color="#08080d"/>
+<stop offset=".6" stop-color="#1c0911"/>
+<stop offset="1" stop-color="#050509"/>
+</linearGradient>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+<path d="M64 0H0V64" fill="none" stroke="#ff2848" stroke-opacity=".13"/>
+</pattern>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<circle cx="1450" cy="430" r="350" fill="#ff1838" opacity=".08"/>
+<path d="M0 820L520 560 900 720 1320 330 1920 650" fill="none" stroke="#ff263f" stroke-opacity=".3" stroke-width="3"/>
+<g font-family="DejaVu Sans" fill="white">
+<text x="150" y="460" font-size="30" letter-spacing="14" fill="#ff5265">SYSTEM ONLINE</text>
+<text x="140" y="590" font-size="116" font-weight="bold">NEON OS</text>
+<rect x="150" y="630" width="190" height="5" fill="#ff263f"/>
+<text x="150" y="690" font-size="25" letter-spacing="7" fill="#b9aab0">CONTROL YOUR SYSTEM</text>
+</g>
+</svg>
